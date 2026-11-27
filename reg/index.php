@@ -124,29 +124,29 @@ ini_set('display_errors', '1');
                                             $customer_email = mysqli_real_escape_string($conn, trim($_REQUEST["customer_email"]));
                                             $_SESSION["customer_email"] = $customer_email;
 
-                                            $secret = "6LdQZt4sAAAAAEx-4cMFFfDmy08DeuYCwgG7D3ZK";
+                                            // $secret = "6LdQZt4sAAAAAEx-4cMFFfDmy08DeuYCwgG7D3ZK";
 
                                             // Check if reCAPTCHA was submitted
-                                            $response = isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '';
+                                            // $response = isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '';
 
-                                            if (empty($response)) {
-                                                echo "<script>alert('Please complete the reCAPTCHA verification.')</script>";
-                                            } else {
-                                                // Verify reCAPTCHA with Google
-                                                $ch = curl_init();
-                                                curl_setopt($ch, CURLOPT_URL, "https://www.google.com/recaptcha/api/siteverify");
-                                                curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                                                curl_setopt($ch, CURLOPT_POST, true);
-                                                curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
-                                                    'secret'   => $secret,
-                                                    'response' => $response,
-                                                    'remoteip' => $_SERVER['REMOTE_ADDR']
-                                                ]));
-                                                $verify = curl_exec($ch);
-                                                curl_close($ch);
-                                                $captcha_success = json_decode($verify);
+                                            // if (empty($response)) {
+                                            //     echo "<script>alert('Please complete the reCAPTCHA verification.')</script>";
+                                            // } else {
+                                            //     // Verify reCAPTCHA with Google
+                                            //     $ch = curl_init();
+                                            //     curl_setopt($ch, CURLOPT_URL, "https://www.google.com/recaptcha/api/siteverify");
+                                            //     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                                            //     curl_setopt($ch, CURLOPT_POST, true);
+                                            //     curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
+                                            //         'secret'   => $secret,
+                                            //         'response' => $response,
+                                            //         'remoteip' => $_SERVER['REMOTE_ADDR']
+                                            //     ]));
+                                            //     $verify = curl_exec($ch);
+                                            //     curl_close($ch);
+                                            //     $captcha_success = json_decode($verify);
 
-                                                if ($captcha_success && $captcha_success->success) {
+                                            //     if ($captcha_success && $captcha_success->success) {
                                                     // Check for duplicate email
                                                     $check = mysqli_query($conn, "SELECT * FROM customertable WHERE customer_email='$customer_email'");
                                                     $checkrows = mysqli_num_rows($check);
@@ -241,11 +241,11 @@ ini_set('display_errors', '1');
                                                         }
                                                     }
                                                 }
-                                                 else {
-                                                    echo "<script>alert('reCAPTCHA verification failed. Please try again.')</script>";
-                                                }
-                                            }
-                                            }
+                                                //  else {
+                                                //     echo "<script>alert('reCAPTCHA verification failed. Please try again.')</script>";
+                                                // }
+                                            // }
+                                            // }
                                         ?>
 
                                         <div class="form-group mb-5">
@@ -258,12 +258,12 @@ ini_set('display_errors', '1');
                                         <input type="hidden" name="date" value="<?php echo $date; ?>">
 
                                         <!-- Google reCAPTCHA -->
-                                        <div class="form-group mb-5">
+                                        <!-- <div class="form-group mb-5">
                                             <div class="g-recaptcha" data-sitekey="6LdQZt4sAAAAAGWf_Yi998aSfvPa6oHPbbgauFnN"></div>
-                                        </div>
+                                        </div> -->
 
                                         <!-- Load reCAPTCHA API -->
-                                        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+                                        <!-- <script src="https://www.google.com/recaptcha/api.js" async defer></script> -->
 
                                         <button type="submit" name="continue" class="btn btn-primary w-100">Continue</button>
                                         
@@ -277,7 +277,7 @@ ini_set('display_errors', '1');
 
                                     <div id="g_id_onload"
                                         data-client_id="819598202326-9ncesagc8ap8rsmbe3oe3ch6o9j1e6oe.apps.googleusercontent.com"
-                                        data-login_uri="http://localhost/eCommerce/reg/google-callback.php"
+                                        data-login_uri="https://ademolathedev.name.ng/e-commerce/reg/google-callback.php"
                                         data-ux_mode="redirect"
                                         data-auto_prompt="false">
                                     </div>
