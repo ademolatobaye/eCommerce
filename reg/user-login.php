@@ -208,7 +208,7 @@ if (isset($_POST['identifier']) && isset($_POST['password'])) {
 
                                     <div id="g_id_onload"
                                         data-client_id="819598202326-9ncesagc8ap8rsmbe3oe3ch6o9j1e6oe.apps.googleusercontent.com"
-                                        data-login_uri="http://localhost/eCommerce/reg/google-callback.php"
+                                        data-login_uri="https://ademolathedev.name.ng/e-commerce/reg/google-callback.php"
                                         data-ux_mode="redirect"
                                         data-auto_prompt="false">
                                     </div>
