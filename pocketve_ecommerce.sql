@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Sep 09, 2026 at 01:02 PM
+-- Generation Time: Oct 19, 2026 at 11:20 AM
 -- Server version: 8.4.7
 -- PHP Version: 8.3.28
 
@@ -267,14 +267,7 @@ CREATE TABLE IF NOT EXISTS `customertable` (
   `status` varchar(500) DEFAULT NULL,
   `date` date DEFAULT NULL,
   PRIMARY KEY (`customer_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `customertable`
---
-
-INSERT INTO `customertable` (`customer_id`, `timestamp`, `customer_email`, `customer_uin`, `otp`, `fullname`, `phone`, `address`, `password`, `status`, `date`) VALUES
-(1, '2026-08-29 01:13:13', 'ademolaomomeji@gmail.com', 'DEE3201240826', '9925', 'Ademola Omomeji', '08160161379', 'No 1, Atantuyi layout, Kajola quarters, Akure, Ondo State.', '$2y$10$PdXTl0JKkCHqCzlbs0YCceXWbTO/wBtutnqzKHH9McSwlv2yXyH3O', 'Verified', '2026-08-24');
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
 
@@ -308,14 +301,7 @@ CREATE TABLE IF NOT EXISTS `invoiceorder` (
   `commission_amount` varchar(500) DEFAULT NULL,
   `vendor_netpay` varchar(500) DEFAULT NULL,
   KEY `product_id` (`product_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=latin1;
-
---
--- Dumping data for table `invoiceorder`
---
-
-INSERT INTO `invoiceorder` (`product_id`, `timestamp`, `invoicenumber`, `quantity`, `amount`, `profit`, `productname`, `category`, `uin`, `date`, `customername`, `customer_phone`, `customer_email`, `customer_uin`, `paymentstatus`, `productimage`, `vendor_uin`, `item_status`, `courier_name`, `tracking_number`, `vendor_payout_status`, `commission_amount`, `vendor_netpay`) VALUES
-(8, '2026-09-05 15:07:06', 'THEADEMOLADEV-0409260604563623', 6, 600, 300, 'Coca-Cola', 'Drinks', 'COCACOLA1UNQ', '2026-09-04', 'Ademola Omomeji', '08160161379', 'ademolaomomeji@gmail.com', 'DEE3201240826', 'Pending', 'prod_1788226988_0_7420.jpg', 'VNDRTNVLF6', NULL, NULL, NULL, NULL, NULL, NULL);
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- --------------------------------------------------------
 
@@ -565,8 +551,7 @@ INSERT INTO `product_table` (`product_id`, `timestamp`, `uin`, `productname`, `d
 (2, '2026-09-01 00:40:28', 'HPLAPTOPCJPQ', 'HP LAPTOP', '2026-08-28', 265000, 320000, 45, '10', 'HP LAPTOP_1787906563_0_1668.jpg', 55000, 'Gadgets', 'sleek piece.', 'THEADEMOLADEV', 'VNDRTNVLF6', 'Approved'),
 (3, '2026-09-01 00:40:28', 'DRMERTENSYRTW', 'Dr Mertens', '2026-08-28', 37000, 45000, 15, '5', 'Dr Mertens_1787915272_0_5186.jpg', 8000, 'Shoes', 'sleek piece!', 'TOBAYE', 'VNDR5WBVDO', 'Approved'),
 (4, '2026-09-05 15:07:06', 'COCACOLA1UNQ', 'Coca-Cola', '2026-09-01', 50, 100, 144, '20', 'prod_1788226988_0_7420.jpg', 50, 'Drinks', 'cool stuff.', 'THEADEMOLADEV', 'VNDRTNVLF6', 'Approved'),
-(5, '2026-09-04 15:33:10', 'BURGERJ584', 'Burger', '2026-09-04', 70, 100, 50, '12', 'Burger_1788534207_0_4304.jpg', 30, 'Food', 'sleek.', 'TOBAYE', 'VNDR5WBVDO', 'Approved'),
-(11, '2026-09-05 17:42:41', 'DEEMALADEGITV', 'La De Perfume', '2026-09-05', 15000, 24000, 19, '6', 'blake-wisz-Xn5FbEM9564-unsplash_1600x1067.jpg', 9000, 'Deodorant', '<div>sleek</div>', NULL, 'REG7031240826013208', 'Approved');
+(5, '2026-10-14 19:04:22', 'BURGERJ584', 'Burger', '2026-09-04', 70, 100, 49, '12', 'Burger_1788534207_0_4304.jpg', 30, 'Food', 'sleek.', 'TOBAYE', 'VNDR5WBVDO', 'Approved');
 
 -- --------------------------------------------------------
 
@@ -758,7 +743,7 @@ CREATE TABLE IF NOT EXISTS `stafftable` (
 --
 
 INSERT INTO `stafftable` (`id`, `timestamp`, `email`, `uin`, `otp`, `fullname`, `phone`, `password`, `role`, `photo`, `status`) VALUES
-(1, '2026-08-24 12:32:52', 'ademolaomomeji@gmail.com', 'REG7031240826013208', '5905', 'Ademola Omomeji', '08160161379', '$2y$10$EEWXV/TrrmtpP7cncBOlE.sAhgibstU1niR8CtH8NGVOQRjGvgYqu', 'Super Admin', '6a8c39f3f0b3d.png', 'Verified');
+(1, '2026-10-17 22:16:29', 'ademolaomomeji@gmail.com', 'REG4018160326044938', '9705', 'Ademola Omomeji', '08160161379', '$2y$10$5bRxDNEO0RDYTiHWCuqYr./e0d.YyqwRMw9t0FPvoYqGpKtBS7cB6', 'Super Admin', '69b826b480ee2.png', 'Verified');
 
 -- --------------------------------------------------------
 
@@ -778,6 +763,7 @@ CREATE TABLE IF NOT EXISTS `system_setting` (
   `state` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `city` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `business_type` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `business_model` varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `status` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `website` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -787,8 +773,8 @@ CREATE TABLE IF NOT EXISTS `system_setting` (
 -- Dumping data for table `system_setting`
 --
 
-INSERT INTO `system_setting` (`id`, `timestamp`, `business_name`, `address`, `phone`, `email`, `country`, `state`, `city`, `business_type`, `status`, `website`) VALUES
-(1, '2026-09-09 12:13:23', 'THEADEMOLADEV', 'No 1, Atantuyi layout, Kajola quarters, Akure, Ondo State.', '08160161379', 'ademolaomomeji@gmail.com', 'Nigeria', 'Jigawa', 'Dutse', 'E-Commerce', 'Active', 'https://ademolathedev.name.ng');
+INSERT INTO `system_setting` (`id`, `timestamp`, `business_name`, `address`, `phone`, `email`, `country`, `state`, `city`, `business_type`, `business_model`, `status`, `website`) VALUES
+(1, '2026-10-18 15:40:21', 'THEADEMOLADEV', 'No 1, Atantuyi layout, Kajola quarters, Akure, Ondo State.', '08160161379', 'ademolaomomeji@gmail.com', 'Nigeria', 'Ondo', 'Akure', 'E-Commerce', 'Multi-Vendor', 'Active', 'https://ademolathedev.name.ng');
 
 -- --------------------------------------------------------
 
@@ -818,15 +804,14 @@ CREATE TABLE IF NOT EXISTS `vendor_table` (
   `account_number` varchar(500) DEFAULT NULL,
   `commission_rate` varchar(500) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `vendor_table`
 --
 
 INSERT INTO `vendor_table` (`id`, `timestamp`, `vendor_uin`, `store_name`, `store_slug`, `vendor_name`, `vendor_email`, `vendor_phone`, `password`, `store_address`, `date`, `status`, `logo`, `banner`, `description`, `bank_name`, `account_name`, `account_number`, `commission_rate`) VALUES
-(1, '2026-08-28 09:59:53', 'VNDRTNVLF6', 'THEADEMOLADEV', 'theademoladev', 'Ademola Omomeji', 'ademolaomomeji@gmail.com', '08160161379', '$2y$10$oZbs6rxYs85vV3QdD3sfBOEx90ZFr0Unq/QC65mfn1D3M3naE4xXO', 'No 1, Atantuyi layout, Kajola quarters, Akure, Ondo State.', '2026-08-25', 'Active', 'logo_VNDRTNVLF6_1787691421.png', 'banner_VNDRTNVLF6_1787910340.jpg', 'We deal with tech savvy equipments that help improve your productivity as a person.', NULL, NULL, NULL, NULL),
-(2, '2026-09-01 00:00:40', 'VNDR5WBVDO', 'TOBAYE', 'tobaye', 'Tobay Pamilerin', 'tobaypamilerin@gmail.com', '09124756054', '$2y$10$9A0fGmc0ODud8l6Us7BbX.muGuIkyhs24e80GwT..dkaPGA0LBile', 'Akure, Ondo State', '2026-08-28', 'Active', 'logo_VNDR5WBVDO_1787912331.png', 'banner_VNDR5WBVDO_1787912331.jpg', 'work work work!!!', NULL, NULL, NULL, NULL);
+(1, '2026-10-18 15:56:44', 'VNDR23NP7K', 'TOBAYE', 'tobaye', 'Ignatos Omomeji', 'tobaypamilerin@gmail.com', '09124756054', '$2y$10$HRGYXuObS/lAEeMQAplyzu..C/jQTKvt9tJJWMNowMUDZfo1IKfpO', 'No 1, Atantuyi layout, Kajola quarters, Akure, Ondo State.', '2026-10-18', 'Active', 'logo_VNDR23NP7K_1792338854_317e9812.png', 'banner_VNDR23NP7K_1792338854_82905d0e.png', 'wagwan?', NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 

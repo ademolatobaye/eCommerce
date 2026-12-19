@@ -17,6 +17,15 @@ if (empty($setting_row['business_name'])) {
     exit();
 }
 
+$business_model = !empty($setting_row['business_model']) ? $setting_row['business_model'] : 'Multi-Vendor';
+if ($business_model === 'Single Store') {
+    echo "<script>
+        alert('Vendor registration is not available because this store is running in Single Store mode.');
+        window.location.href = '../index';
+    </script>";
+    exit();
+}
+
 require '../reg/includes/PHPMailer.php';
 require '../reg/includes/SMTP.php';
 require '../reg/includes/Exception.php';
@@ -124,42 +133,36 @@ use PHPMailer\PHPMailer\Exception;
                                         $raw_pass     = trim($_POST["password"]);
                                         $confirm_pass = trim($_POST["confirm_password"]);
 
-                                        $secret = "6LdQZt4sAAAAAEx-4cMFFfDmy08DeuYCwgG7D3ZK";
-                                        $response = isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '';
+                                        // $secret = "6LdQZt4sAAAAAEx-4cMFFfDmy08DeuYCwgG7D3ZK";
+                                        // $response = isset($_POST['g-recaptcha-response']) ? $_POST['g-recaptcha-response'] : '';
 
-                                        if (empty($response)) {
-                                            $message = "Please complete the reCAPTCHA verification.";
-                                            $messageType = "danger";
-                                        } else {
-                                            $ch = curl_init();
-                                            curl_setopt($ch, CURLOPT_URL, "https://www.google.com/recaptcha/api/siteverify");
-                                            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-                                            curl_setopt($ch, CURLOPT_POST, true);
-                                            curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
-                                                'secret'   => $secret,
-                                                'response' => $response,
-                                                'remoteip' => $_SERVER['REMOTE_ADDR']
-                                            ]));
-                                            $verify = curl_exec($ch);
-                                            curl_close($ch);
-                                            $captcha_success = json_decode($verify);
+                                        // if (empty($response)) {
+                                        //     $message = "Please complete the reCAPTCHA verification.";
+                                        //     $messageType = "danger";
+                                        // } else {
+                                        //     $ch = curl_init();
+                                        //     curl_setopt($ch, CURLOPT_URL, "https://www.google.com/recaptcha/api/siteverify");
+                                        //     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+                                        //     curl_setopt($ch, CURLOPT_POST, true);
+                                        //     curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
+                                        //         'secret'   => $secret,
+                                        //         'response' => $response,
+                                        //         'remoteip' => $_SERVER['REMOTE_ADDR']
+                                        //     ]));
+                                        //     $verify = curl_exec($ch);
+                                        //     curl_close($ch);
+                                        //     $captcha_success = json_decode($verify);
 
-                                            if (!$captcha_success || !$captcha_success->success) {
-                                                $message = "reCAPTCHA verification failed. Please try again.";
-                                                $messageType = "danger";
-                                            } else {
+                                        //     if (!$captcha_success || !$captcha_success->success) {
+                                        //         $message = "reCAPTCHA verification failed. Please try again.";
+                                        //         $messageType = "danger";
+                                        //     } else {
                                                 // Check for duplicate email or phone
                                                 $check = mysqli_query($conn, "SELECT * FROM vendor_table WHERE vendor_email = '$vendor_email' OR vendor_phone = '$vendor_phone'");
                                                 $checkrows = mysqli_num_rows($check);
 
                                                 if ($checkrows > 0) {
-                                                    echo "<script>alert('Account with this email or phone number already exists.')</script>";
-                                                } else if ($raw_pass !== $confirm_pass) {
-                                                    $message = "Passwords do not match!";
-                                                    $messageType = "danger";
-                                                } else if (!filter_var($vendor_email, FILTER_VALIDATE_EMAIL)) {
-                                                    $message = "Invalid email address.";
-                                                    $messageType = "danger";
+                                                    echo "<script>alert('Invalid Email address.')</script>";
                                                 } else {
                                                     $hashed_password = password_hash($raw_pass, PASSWORD_DEFAULT);
 
@@ -175,18 +178,27 @@ use PHPMailer\PHPMailer\Exception;
                                                         mkdir($uploadDir, 0777, true);
                                                     }
 
+                                                    $allowed_img_exts = array('jpg', 'jpeg', 'png', 'webp');
+                                                    $allowed_img_mimes = array('image/jpeg', 'image/png', 'image/webp');
+
                                                     $logo_filename = "";
-                                                    if (isset($_FILES['logo']) && $_FILES['logo']['error'] == 0) {
-                                                        $ext = pathinfo($_FILES['logo']['name'], PATHINFO_EXTENSION);
-                                                        $logo_filename = "logo_" . $vendor_uin . "_" . time() . "." . $ext;
-                                                        move_uploaded_file($_FILES['logo']['tmp_name'], $uploadDir . $logo_filename);
+                                                    if (isset($_FILES['logo']) && $_FILES['logo']['error'] === UPLOAD_ERR_OK) {
+                                                        $ext = strtolower(pathinfo($_FILES['logo']['name'], PATHINFO_EXTENSION));
+                                                        $info = @getimagesize($_FILES['logo']['tmp_name']);
+                                                        if (in_array($ext, $allowed_img_exts) && $info && in_array($info['mime'], $allowed_img_mimes)) {
+                                                            $logo_filename = "logo_" . $vendor_uin . "_" . time() . "_" . bin2hex(random_bytes(4)) . "." . $ext;
+                                                            move_uploaded_file($_FILES['logo']['tmp_name'], $uploadDir . $logo_filename);
+                                                        }
                                                     }
 
                                                     $banner_filename = "";
-                                                    if (isset($_FILES['banner']) && $_FILES['banner']['error'] == 0) {
-                                                        $ext = pathinfo($_FILES['banner']['name'], PATHINFO_EXTENSION);
-                                                        $banner_filename = "banner_" . $vendor_uin . "_" . time() . "." . $ext;
-                                                        move_uploaded_file($_FILES['banner']['tmp_name'], $uploadDir . $banner_filename);
+                                                    if (isset($_FILES['banner']) && $_FILES['banner']['error'] === UPLOAD_ERR_OK) {
+                                                        $ext = strtolower(pathinfo($_FILES['banner']['name'], PATHINFO_EXTENSION));
+                                                        $info = @getimagesize($_FILES['banner']['tmp_name']);
+                                                        if (in_array($ext, $allowed_img_exts) && $info && in_array($info['mime'], $allowed_img_mimes)) {
+                                                            $banner_filename = "banner_" . $vendor_uin . "_" . time() . "_" . bin2hex(random_bytes(4)) . "." . $ext;
+                                                            move_uploaded_file($_FILES['banner']['tmp_name'], $uploadDir . $banner_filename);
+                                                        }
                                                     }
 
                                                     $status = "Pending";
@@ -235,8 +247,8 @@ use PHPMailer\PHPMailer\Exception;
                                                     }
                                                 }
                                             }
-                                        }
-                                    }
+                                    //     }
+                                    // }
                                     ?>
 
 
@@ -314,12 +326,12 @@ use PHPMailer\PHPMailer\Exception;
                                         <span id="error" class="d-block mb-3 font-weight-bold"></span>
 
                                         <!-- Google reCAPTCHA -->
-                                        <div class="form-group mb-4">
+                                        <!-- <div class="form-group mb-4">
                                             <div class="g-recaptcha" data-sitekey="6LdQZt4sAAAAAGWf_Yi998aSfvPa6oHPbbgauFnN"></div>
-                                        </div>
+                                        </div> -->
 
                                         <!-- Load reCAPTCHA API -->
-                                        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+                                        <!-- <script src="https://www.google.com/recaptcha/api.js" async defer></script> -->
 
                                         <button type="submit" name="register_vendor" class="btn btn-primary btn-block my-4" onclick="return confirm('Register account?')">
                                             Register Vendor Account

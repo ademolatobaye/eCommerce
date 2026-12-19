@@ -1,15 +1,23 @@
 <?php
+include('session-check.php');
 include('db_conn.php');
+check_access(array('Super Admin'));
+
+$row = array();
 if(isset($_REQUEST['uin'])){
-$sql = "SELECT * FROM admintable WHERE uin='$_REQUEST[uin]'";
-$result = mysqli_query($conn, $sql);
-$row=mysqli_fetch_array($result);
+    $uin = trim($_REQUEST['uin']);
+    $stmt = mysqli_prepare($conn, "SELECT * FROM admintable WHERE uin = ? LIMIT 1");
+    if ($stmt) {
+        mysqli_stmt_bind_param($stmt, "s", $uin);
+        mysqli_stmt_execute($stmt);
+        $res = mysqli_stmt_get_result($stmt);
+        $row = mysqli_fetch_array($res);
+        mysqli_stmt_close($stmt);
+    }
 
-$phone= $row['phone'];
-$weblink = "https://wa.me/234";
-$newwhatsapp = $weblink.$phone;
-
-
+    $phone = isset($row['phone']) ? $row['phone'] : '';
+    $weblink = "https://wa.me/234";
+    $newwhatsapp = $weblink . $phone;
 }
 ?>
 
@@ -19,82 +27,7 @@ $newwhatsapp = $weblink.$phone;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $row['fullname']; ?> | ID CARD SLIP</title>
-    <style>
-        .id-card {
-            width: 350px;
-            height: 200px;
-            position: relative;
-            background-image: url('NEWCARD.JPG');
-            background-size: cover;
-            padding: 20px;
-            margin: auto;
-            margin-top: 50px;
-            font-family: Arial, sans-serif;
-            font-size:11px;
-            color: #000;
-        }
-        .id-card h2 {
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
-        .id-card p {
-            margin: 5px 0;
-            padding: 0;
-        }
-        .info {
-            position: absolute;
-            top: 65px; /* Adjust this value based on your background design */
-            left: 130px; /* Adjust this value based on your background design */
-        }
-        .uin {
-            position: absolute;
-            top: 57px; /* Adjust this value based on your background design */
-            left: 6px; /* Adjust this value based on your background design */
-            color:white;
-            text-shadow: 0px 0px 3px black;
-        }
-        .regdate {
-            position: absolute;
-            top: 57px; /* Adjust this value based on your background design */
-            left: 275px; /* Adjust this value based on your background design */
-            color:white;
-            text-shadow: 0px 0px 3px black;
-        }
-        .info2 {
-            position: absolute;
-            top: 200px; /* Adjust this value based on your background design */
-            left: 315px; /* Adjust this value based on your background design */
-        }
-        .info3 {
-            position: absolute;
-            top: 180px; /* Adjust this value based on your background design */
-            left: 318px; /* Adjust this value based on your background design */
-            text-align: center;
-
-        }
-        .infobarcode {
-            position: absolute;
-            top: 168px; /* Adjust this value based on your background design */
-            left: 6px; /* Adjust this value based on your background design */
-        }
-        .infoqrcode {
-            position: absolute;
-            top: 78px; /* Adjust this value based on your background design */
-            left: 308px; /* Adjust this value based on your background design */
-        }
-        .infopassport {
-            position: absolute;
-            top: 70px; /* Adjust this value based on your background design */
-            left: 15px; /* Adjust this value based on your background design */
-        }
-        .infopassport2 {
-            position: absolute;
-            top: 176px; /* Adjust this value based on your background design */
-            left: 248px; /* Adjust this value based on your background design */
-        }
-        
-    </style>
+    <link rel="stylesheet" href="assets/css/idcard.css">
 </head>
 <body bgcolor="black">
     <div class="id-card">

@@ -1,0 +1,23 @@
+# Disable PHP and script execution in upload directory
+Options -Indexes -ExecCGI
+
+<FilesMatch "(?i)\.(php|phtml|php3|php4|php5|php7|phps|phar|shtml|cgi|pl|exe|sh)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)\.(php|phtml|php3|php4|php5|php7|phps|phar|shtml|cgi|pl|exe|sh)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag engine off
+</IfModule>

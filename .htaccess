@@ -1,4 +1,33 @@
-RewriteEngine on
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteCond %{REQUEST_FILENAME}.php -f
-RewriteRule ^(.*)$ $1.php
+Options -Indexes
+
+# Protect sensitive files and extensions
+<FilesMatch "(?i)\.(sql|log|bak|config|env|git|yml|yaml|ini|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Deny,Allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Block access to hidden files and directories (like .git, .env)
+<IfModule mod_rewrite.c>
+    RewriteEngine on
+
+    # Block access to dot-files/folders (except .well-known)
+    RewriteRule (^\.|/\.) - [F]
+
+    # Friendly PHP extension rewrite
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.*)$ $1.php [L]
+</IfModule>
+
+# Security HTTP headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

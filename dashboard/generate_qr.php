@@ -1,4 +1,5 @@
 <?php
+include("session-check.php");
 include "qrcode/qrlib.php";
 
 // Set up temp folder
